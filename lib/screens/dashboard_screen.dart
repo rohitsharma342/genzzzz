@@ -23,17 +23,22 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
   int _currentNavIndex = 0;
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
+  late Animation<Offset> _slideAnimation;
 
   @override
   void initState() {
     super.initState();
     _animationController = AnimationController(
-      duration: const Duration(milliseconds: 500),
+      duration: const Duration(milliseconds: 800),
       vsync: this,
     );
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _animationController, curve: Curves.easeIn),
     );
+    _slideAnimation = Tween<Offset>(
+      begin: const Offset(0, 0.1),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(parent: _animationController, curve: Curves.easeOut));
     _animationController.forward();
   }
 
@@ -66,20 +71,25 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.backgroundColor,
-      body: SafeArea(
-        child: FadeTransition(
-          opacity: _fadeAnimation,
-          child: CustomScrollView(
-            slivers: [
-              _buildAppBar(),
-              SliverToBoxAdapter(child: _buildSearchBar()),
-              SliverToBoxAdapter(child: _buildCategoryTabs()),
-              SliverToBoxAdapter(child: _buildTrendingSection()),
-              SliverToBoxAdapter(child: _buildProductsHeader()),
-              _buildProductGrid(),
-              const SliverPadding(padding: EdgeInsets.only(bottom: 100)),
-            ],
+      body: Container(
+        decoration: AppTheme.backgroundGradientDecoration,
+        child: SafeArea(
+          child: FadeTransition(
+            opacity: _fadeAnimation,
+            child: SlideTransition(
+              position: _slideAnimation,
+              child: CustomScrollView(
+                slivers: [
+                  _buildAppBar(),
+                  SliverToBoxAdapter(child: _buildSearchBar()),
+                  SliverToBoxAdapter(child: _buildCategoryTabs()),
+                  SliverToBoxAdapter(child: _buildTrendingSection()),
+                  SliverToBoxAdapter(child: _buildProductsHeader()),
+                  _buildProductGrid(),
+                  const SliverPadding(padding: EdgeInsets.only(bottom: 100)),
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -93,38 +103,63 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
   Widget _buildAppBar() {
     return SliverAppBar(
       floating: true,
-      backgroundColor: AppTheme.backgroundColor,
+      backgroundColor: Colors.transparent,
       elevation: 0,
+      flexibleSpace: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              AppTheme.backgroundColor.withOpacity(0.9),
+              AppTheme.backgroundColor.withOpacity(0.7),
+              Colors.transparent,
+            ],
+          ),
+        ),
+      ),
       title: Row(
         children: [
           Container(
-            width: 40,
-            height: 40,
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              gradient: const LinearGradient(
-                colors: [AppTheme.secondaryColor, AppTheme.accentColor],
+              borderRadius: BorderRadius.circular(16),
+              gradient: LinearGradient(
+                colors: AppTheme.primaryGradient,
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppTheme.secondaryColor.withOpacity(0.3),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
             child: const Center(
               child: Text(
                 'G',
                 style: TextStyle(
                   fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: AppTheme.primaryColor,
+                  fontWeight: FontWeight.w900,
+                  color: Colors.white,
                 ),
               ),
             ),
           ),
-          const SizedBox(width: 12),
-          const Text(
-            'GENZZZZ',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: AppTheme.textPrimary,
-              letterSpacing: 2,
+          const SizedBox(width: 16),
+          ShaderMask(
+            shaderCallback: (bounds) => LinearGradient(
+              colors: AppTheme.primaryGradient,
+            ).createShader(bounds),
+            child: const Text(
+              'GENZZZZ',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w900,
+                color: Colors.white,
+                letterSpacing: 3,
+              ),
             ),
           ),
         ],
@@ -132,7 +167,7 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
       actions: [
         _buildNotificationButton(),
         _buildCartButton(),
-        const SizedBox(width: 8),
+        const SizedBox(width: 16),
       ],
     );
   }
@@ -141,20 +176,33 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
     final unreadCount = StaticData.notifications.where((n) => n['read'] == false).length;
     return Stack(
       children: [
-        IconButton(
-          icon: const Icon(Icons.notifications_outlined, color: AppTheme.textPrimary),
-          onPressed: () => Navigator.pushNamed(context, AppRoutes.notifications),
+        Container(
+          margin: const EdgeInsets.only(right: 8),
+          decoration: AppTheme.glassMorphismDecoration,
+          child: IconButton(
+            icon: const Icon(Icons.notifications_outlined, color: AppTheme.textPrimary),
+            onPressed: () => Navigator.pushNamed(context, AppRoutes.notifications),
+          ),
         ),
         if (unreadCount > 0)
           Positioned(
-            right: 8,
+            right: 12,
             top: 8,
             child: Container(
-              width: 18,
-              height: 18,
-              decoration: const BoxDecoration(
-                color: AppTheme.errorColor,
+              width: 20,
+              height: 20,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [AppTheme.errorColor, AppTheme.warningColor],
+                ),
                 shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: AppTheme.errorColor.withOpacity(0.5),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
               child: Center(
                 child: Text(
@@ -177,26 +225,38 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
       builder: (context, cart, _) {
         return Stack(
           children: [
-            IconButton(
-              icon: const Icon(Icons.shopping_bag_outlined, color: AppTheme.textPrimary),
-              onPressed: () => Navigator.pushNamed(context, AppRoutes.cart),
+            Container(
+              decoration: AppTheme.glassMorphismDecoration,
+              child: IconButton(
+                icon: const Icon(Icons.shopping_bag_outlined, color: AppTheme.textPrimary),
+                onPressed: () => Navigator.pushNamed(context, AppRoutes.cart),
+              ),
             ),
             if (cart.itemCount > 0)
               Positioned(
-                right: 8,
+                right: 4,
                 top: 8,
                 child: Container(
-                  width: 18,
-                  height: 18,
-                  decoration: const BoxDecoration(
-                    color: AppTheme.secondaryColor,
+                  width: 20,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [AppTheme.secondaryColor, AppTheme.accentColor],
+                    ),
                     shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppTheme.secondaryColor.withOpacity(0.5),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
                   child: Center(
                     child: Text(
                       '${cart.itemCount}',
                       style: const TextStyle(
-                        color: AppTheme.primaryColor,
+                        color: Colors.white,
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                       ),
@@ -212,22 +272,30 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
 
   Widget _buildSearchBar() {
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       child: Consumer<ProductProvider>(
         builder: (context, productProvider, _) {
           return Container(
-            decoration: BoxDecoration(
-              color: AppTheme.surfaceColor,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppTheme.cardColor),
-            ),
+            decoration: AppTheme.glassMorphismDecoration,
             child: TextField(
               controller: _searchController,
               style: const TextStyle(color: AppTheme.textPrimary),
               decoration: InputDecoration(
-                hintText: 'Search aesthetic products...',
-                hintStyle: const TextStyle(color: AppTheme.textSecondary),
-                prefixIcon: const Icon(Icons.search, color: AppTheme.textSecondary),
+                hintText: '🔍 Search aesthetic products...',
+                hintStyle: TextStyle(
+                  color: AppTheme.textSecondary.withOpacity(0.7),
+                  fontWeight: FontWeight.w400,
+                ),
+                prefixIcon: Container(
+                  margin: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: AppTheme.primaryGradient,
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(Icons.search, color: Colors.white),
+                ),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
                         icon: const Icon(Icons.clear, color: AppTheme.textSecondary),
@@ -238,7 +306,7 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
                       )
                     : null,
                 border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               ),
               onChanged: (value) {
                 productProvider.setSearchQuery(value);
@@ -253,11 +321,12 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
   Widget _buildCategoryTabs() {
     return Consumer<ProductProvider>(
       builder: (context, productProvider, _) {
-        return SizedBox(
-          height: 50,
+        return Container(
+          height: 60,
+          margin: const EdgeInsets.only(bottom: 8),
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             itemCount: StaticData.categories.length,
             itemBuilder: (context, index) {
               final category = StaticData.categories[index];
@@ -279,21 +348,32 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 24, 16, 12),
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Row(
+              Row(
                 children: [
-                  Text(
-                    '🔥 ',
-                    style: TextStyle(fontSize: 20),
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [AppTheme.errorColor, AppTheme.warningColor],
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(
+                      Icons.local_fire_department,
+                      color: Colors.white,
+                      size: 20,
+                    ),
                   ),
-                  Text(
+                  const SizedBox(width: 12),
+                  const Text(
                     'Trending Now',
                     style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
                       color: AppTheme.textPrimary,
                     ),
                   ),
@@ -301,12 +381,25 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
               ),
               Consumer<WishlistProvider>(
                 builder: (context, wishlist, _) {
-                  return TextButton.icon(
-                    onPressed: () => Navigator.pushNamed(context, AppRoutes.wishlist),
-                    icon: const Icon(Icons.favorite, color: AppTheme.secondaryColor, size: 18),
-                    label: Text(
-                      '${wishlist.itemCount} saved',
-                      style: const TextStyle(color: AppTheme.secondaryColor),
+                  return Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    decoration: AppTheme.glassMorphismDecoration,
+                    child: GestureDetector(
+                      onTap: () => Navigator.pushNamed(context, AppRoutes.wishlist),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.favorite, color: AppTheme.secondaryColor, size: 18),
+                          const SizedBox(width: 6),
+                          Text(
+                            '${wishlist.itemCount}',
+                            style: const TextStyle(
+                              color: AppTheme.secondaryColor,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 },
@@ -323,33 +416,55 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
     return Consumer<ProductProvider>(
       builder: (context, productProvider, _) {
         return Padding(
-          padding: const EdgeInsets.fromLTRB(16, 24, 16, 12),
+          padding: const EdgeInsets.fromLTRB(20, 32, 20, 16),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
-                  const Text(
-                    '✨ ',
-                    style: TextStyle(fontSize: 20),
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: AppTheme.primaryGradient,
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(
+                      Icons.auto_awesome,
+                      color: Colors.white,
+                      size: 20,
+                    ),
                   ),
+                  const SizedBox(width: 12),
                   Text(
                     productProvider.selectedCategory == 'All'
                         ? 'All Products'
                         : productProvider.selectedCategory,
                     style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
                       color: AppTheme.textPrimary,
                     ),
                   ),
                 ],
               ),
-              Text(
-                '${productProvider.products.length} items',
-                style: const TextStyle(
-                  color: AppTheme.textSecondary,
-                  fontSize: 14,
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  color: AppTheme.surfaceColor.withOpacity(0.5),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: AppTheme.cardColor.withOpacity(0.3),
+                  ),
+                ),
+                child: Text(
+                  '${productProvider.products.length} items',
+                  style: const TextStyle(
+                    color: AppTheme.textSecondary,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],
@@ -369,16 +484,28 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
                 padding: const EdgeInsets.all(48),
                 child: Column(
                   children: [
-                    const Text(
-                      '😢',
-                      style: TextStyle(fontSize: 48),
+                    Container(
+                      width: 120,
+                      height: 120,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: AppTheme.primaryGradient.map((c) => c.withOpacity(0.1)).toList(),
+                        ),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Center(
+                        child: Text(
+                          '😢',
+                          style: TextStyle(fontSize: 48),
+                        ),
+                      ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 24),
                     const Text(
                       'No products found',
                       style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
                         color: AppTheme.textPrimary,
                       ),
                     ),
@@ -387,13 +514,19 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
                       'Try searching for something else',
                       style: TextStyle(color: AppTheme.textSecondary),
                     ),
-                    const SizedBox(height: 16),
-                    TextButton(
-                      onPressed: () {
-                        _searchController.clear();
-                        productProvider.clearFilters();
-                      },
-                      child: const Text('Clear Filters'),
+                    const SizedBox(height: 24),
+                    Container(
+                      decoration: AppTheme.glassMorphismDecoration,
+                      child: TextButton(
+                        onPressed: () {
+                          _searchController.clear();
+                          productProvider.clearFilters();
+                        },
+                        child: const Text(
+                          'Clear Filters',
+                          style: TextStyle(color: AppTheme.secondaryColor),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -403,11 +536,11 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
         }
 
         return SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           sliver: SliverGrid(
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              mainAxisSpacing: 16,
+              mainAxisSpacing: 20,
               crossAxisSpacing: 16,
               childAspectRatio: 0.65,
             ),

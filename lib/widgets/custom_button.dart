@@ -7,6 +7,7 @@ class CustomButton extends StatefulWidget {
   final IconData? icon;
   final bool isLoading;
   final bool isOutlined;
+  final List<Color>? gradientColors;
 
   const CustomButton({
     super.key,
@@ -15,6 +16,7 @@ class CustomButton extends StatefulWidget {
     this.icon,
     this.isLoading = false,
     this.isOutlined = false,
+    this.gradientColors,
   });
 
   @override
@@ -24,15 +26,19 @@ class CustomButton extends StatefulWidget {
 class _CustomButtonState extends State<CustomButton> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
+  late Animation<double> _glowAnimation;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(milliseconds: 100),
+      duration: const Duration(milliseconds: 150),
       vsync: this,
     );
     _scaleAnimation = Tween<double>(begin: 1.0, end: 0.95).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+    _glowAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
     );
   }
@@ -46,6 +52,7 @@ class _CustomButtonState extends State<CustomButton> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     final isEnabled = widget.onPressed != null && !widget.isLoading;
+    final gradientColors = widget.gradientColors ?? AppTheme.primaryGradient;
 
     return GestureDetector(
       onTapDown: isEnabled ? (_) => _controller.forward() : null,
@@ -57,7 +64,7 @@ class _CustomButtonState extends State<CustomButton> with SingleTickerProviderSt
           : null,
       onTapCancel: isEnabled ? () => _controller.reverse() : null,
       child: AnimatedBuilder(
-        animation: _scaleAnimation,
+        animation: _controller,
         builder: (context, child) {
           return Transform.scale(
             scale: _scaleAnimation.value,
@@ -65,26 +72,39 @@ class _CustomButtonState extends State<CustomButton> with SingleTickerProviderSt
           );
         },
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 18),
           decoration: BoxDecoration(
             gradient: widget.isOutlined || !isEnabled
                 ? null
-                : const LinearGradient(
-                    colors: [AppTheme.secondaryColor, AppTheme.accentColor],
+                : LinearGradient(
+                    colors: gradientColors,
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
             color: widget.isOutlined
                 ? Colors.transparent
-                : (!isEnabled ? AppTheme.textSecondary.withOpacity(0.3) : null),
-            borderRadius: BorderRadius.circular(16),
+                : (!isEnabled ? AppTheme.textSecondary.withOpacity(0.2) : null),
+            borderRadius: BorderRadius.circular(20),
             border: widget.isOutlined
-                ? Border.all(color: AppTheme.secondaryColor, width: 2)
-                : null,
+                ? Border.all(
+                    color: AppTheme.secondaryColor,
+                    width: 2,
+                  )
+                : Border.all(
+                    color: Colors.white.withOpacity(0.1),
+                    width: 1,
+                  ),
             boxShadow: isEnabled && !widget.isOutlined
                 ? [
                     BoxShadow(
-                      color: AppTheme.secondaryColor.withOpacity(0.3),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
+                      color: gradientColors.first.withOpacity(0.4),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
+                    ),
+                    BoxShadow(
+                      color: gradientColors.last.withOpacity(0.2),
+                      blurRadius: 30,
+                      offset: const Offset(0, 15),
                     ),
                   ]
                 : null,
@@ -93,11 +113,12 @@ class _CustomButtonState extends State<CustomButton> with SingleTickerProviderSt
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (widget.isLoading)
-                const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    color: AppTheme.primaryColor,
+                Container(
+                  width: 24,
+                  height: 24,
+                  padding: const EdgeInsets.all(2),
+                  child: const CircularProgressIndicator(
+                    color: Colors.white,
                     strokeWidth: 2,
                   ),
                 )
@@ -105,23 +126,31 @@ class _CustomButtonState extends State<CustomButton> with SingleTickerProviderSt
               [
                 if (widget.icon != null) ...
                 [
-                  Icon(
-                    widget.icon,
-                    color: widget.isOutlined
-                        ? AppTheme.secondaryColor
-                        : (isEnabled ? AppTheme.primaryColor : AppTheme.textSecondary),
-                    size: 20,
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(
+                      widget.icon,
+                      color: widget.isOutlined
+                          ? AppTheme.secondaryColor
+                          : Colors.white,
+                      size: 20,
+                    ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 12),
                 ],
                 Text(
                   widget.text,
                   style: TextStyle(
                     color: widget.isOutlined
                         ? AppTheme.secondaryColor
-                        : (isEnabled ? AppTheme.primaryColor : AppTheme.textSecondary),
-                    fontWeight: FontWeight.bold,
+                        : (isEnabled ? Colors.white : AppTheme.textSecondary),
+                    fontWeight: FontWeight.w700,
                     fontSize: 16,
+                    letterSpacing: 0.5,
                   ),
                 ),
               ],

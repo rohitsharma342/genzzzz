@@ -24,15 +24,19 @@ class ProductCard extends StatefulWidget {
 class _ProductCardState extends State<ProductCard> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
+  late Animation<double> _rotationAnimation;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(milliseconds: 150),
+      duration: const Duration(milliseconds: 200),
       vsync: this,
     );
     _scaleAnimation = Tween<double>(begin: 1.0, end: 0.95).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+    _rotationAnimation = Tween<double>(begin: 0.0, end: 0.02).animate(
       CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
     );
   }
@@ -53,23 +57,41 @@ class _ProductCardState extends State<ProductCard> with SingleTickerProviderStat
       },
       onTapCancel: () => _controller.reverse(),
       child: AnimatedBuilder(
-        animation: _scaleAnimation,
+        animation: _controller,
         builder: (context, child) {
           return Transform.scale(
             scale: _scaleAnimation.value,
-            child: child,
+            child: Transform.rotate(
+              angle: _rotationAnimation.value,
+              child: child,
+            ),
           );
         },
         child: Container(
           decoration: BoxDecoration(
-            color: AppTheme.surfaceColor,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppTheme.cardColor),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                AppTheme.surfaceColor,
+                AppTheme.cardColor.withOpacity(0.8),
+              ],
+            ),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: AppTheme.cardColor.withOpacity(0.3),
+              width: 1,
+            ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.1),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
+                color: Colors.black.withOpacity(0.2),
+                blurRadius: 20,
+                offset: const Offset(0, 8),
+              ),
+              BoxShadow(
+                color: AppTheme.secondaryColor.withOpacity(0.1),
+                blurRadius: 30,
+                offset: const Offset(0, 15),
               ),
             ],
           ),
@@ -89,14 +111,21 @@ class _ProductCardState extends State<ProductCard> with SingleTickerProviderStat
     return Stack(
       children: [
         ClipRRect(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           child: AspectRatio(
             aspectRatio: 1,
             child: CachedNetworkImage(
               imageUrl: widget.product.images.first,
               fit: BoxFit.cover,
               placeholder: (context, url) => Container(
-                color: AppTheme.cardColor,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      AppTheme.cardColor,
+                      AppTheme.surfaceColor,
+                    ],
+                  ),
+                ),
                 child: const Center(
                   child: CircularProgressIndicator(
                     color: AppTheme.secondaryColor,
@@ -105,21 +134,53 @@ class _ProductCardState extends State<ProductCard> with SingleTickerProviderStat
                 ),
               ),
               errorWidget: (context, url, error) => Container(
-                color: AppTheme.cardColor,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      AppTheme.cardColor,
+                      AppTheme.surfaceColor,
+                    ],
+                  ),
+                ),
                 child: const Icon(Icons.error, color: AppTheme.errorColor),
+              ),
+            ),
+          ),
+        ),
+        // Gradient overlay
+        Positioned.fill(
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.transparent,
+                  Colors.black.withOpacity(0.1),
+                ],
               ),
             ),
           ),
         ),
         if (widget.product.discountPercentage > 0)
           Positioned(
-            top: 8,
-            left: 8,
+            top: 12,
+            left: 12,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: AppTheme.errorColor,
-                borderRadius: BorderRadius.circular(12),
+                gradient: LinearGradient(
+                  colors: [AppTheme.errorColor, AppTheme.warningColor],
+                ),
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppTheme.errorColor.withOpacity(0.3),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
               child: Text(
                 '-${widget.product.discountPercentage.toInt()}%',
@@ -133,13 +194,16 @@ class _ProductCardState extends State<ProductCard> with SingleTickerProviderStat
           ),
         if (!widget.product.inStock)
           Positioned(
-            top: 8,
-            left: 8,
+            top: 12,
+            left: 12,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: AppTheme.textSecondary,
-                borderRadius: BorderRadius.circular(12),
+                color: AppTheme.textSecondary.withOpacity(0.9),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: Colors.white.withOpacity(0.2),
+                ),
               ),
               child: const Text(
                 'Out of Stock',
@@ -152,19 +216,29 @@ class _ProductCardState extends State<ProductCard> with SingleTickerProviderStat
             ),
           ),
         Positioned(
-          top: 8,
-          right: 8,
+          top: 12,
+          right: 12,
           child: Consumer<WishlistProvider>(
             builder: (context, wishlist, _) {
               final isWishlisted = wishlist.isInWishlist(widget.product.id);
               return GestureDetector(
                 onTap: () => wishlist.toggleWishlist(widget.product),
                 child: Container(
-                  width: 32,
-                  height: 32,
+                  width: 36,
+                  height: 36,
                   decoration: BoxDecoration(
                     color: AppTheme.backgroundColor.withOpacity(0.8),
                     shape: BoxShape.circle,
+                    border: Border.all(
+                      color: Colors.white.withOpacity(0.2),
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.2),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
                   child: Icon(
                     isWishlisted ? Icons.favorite : Icons.favorite_border,
@@ -183,7 +257,7 @@ class _ProductCardState extends State<ProductCard> with SingleTickerProviderStat
   Widget _buildInfoSection() {
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -191,22 +265,24 @@ class _ProductCardState extends State<ProductCard> with SingleTickerProviderStat
               widget.product.name,
               style: const TextStyle(
                 color: AppTheme.textPrimary,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
                 fontSize: 14,
+                letterSpacing: 0.2,
               ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
             Row(
               children: [
                 RatingStars(rating: widget.product.rating, size: 12),
-                const SizedBox(width: 4),
+                const SizedBox(width: 6),
                 Text(
                   '(${widget.product.reviewCount})',
                   style: const TextStyle(
                     color: AppTheme.textSecondary,
                     fontSize: 10,
+                    fontWeight: FontWeight.w400,
                   ),
                 ),
               ],
@@ -218,12 +294,17 @@ class _ProductCardState extends State<ProductCard> with SingleTickerProviderStat
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      '\$${widget.product.price.toStringAsFixed(2)}',
-                      style: const TextStyle(
-                        color: AppTheme.secondaryColor,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
+                    ShaderMask(
+                      shaderCallback: (bounds) => LinearGradient(
+                        colors: AppTheme.primaryGradient,
+                      ).createShader(bounds),
+                      child: Text(
+                        '\$${widget.product.price.toStringAsFixed(2)}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 16,
+                        ),
                       ),
                     ),
                     if (widget.product.discountPercentage > 0)
@@ -245,19 +326,35 @@ class _ProductCardState extends State<ProductCard> with SingleTickerProviderStat
                           ? () => cart.addToCart(widget.product)
                           : null,
                       child: Container(
-                        width: 36,
-                        height: 36,
+                        width: 40,
+                        height: 40,
                         decoration: BoxDecoration(
-                          color: isInCart
-                              ? AppTheme.successColor
+                          gradient: isInCart
+                              ? LinearGradient(
+                                  colors: [AppTheme.successColor, AppTheme.tertiaryColor],
+                                )
                               : (widget.product.inStock
-                                  ? AppTheme.secondaryColor
-                                  : AppTheme.textSecondary),
-                          borderRadius: BorderRadius.circular(10),
+                                  ? LinearGradient(
+                                      colors: AppTheme.primaryGradient,
+                                    )
+                                  : LinearGradient(
+                                      colors: [AppTheme.textSecondary, AppTheme.cardColor],
+                                    )),
+                          borderRadius: BorderRadius.circular(12),
+                          boxShadow: widget.product.inStock
+                              ? [
+                                  BoxShadow(
+                                    color: (isInCart ? AppTheme.successColor : AppTheme.secondaryColor)
+                                        .withOpacity(0.3),
+                                    blurRadius: 8,
+                                    offset: const Offset(0, 2),
+                                  ),
+                                ]
+                              : null,
                         ),
                         child: Icon(
                           isInCart ? Icons.check : Icons.add,
-                          color: isInCart ? Colors.white : AppTheme.primaryColor,
+                          color: Colors.white,
                           size: 20,
                         ),
                       ),
