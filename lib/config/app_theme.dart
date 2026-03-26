@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  // Enhanced Dark Color Palette
+  // Enhanced Dark Color Palette with Green Theme
   static const Color primaryColor = Color(0xFF000000);
-  static const Color secondaryColor = Color(0xFFE91E63); // More vibrant pink
-  static const Color accentColor = Color(0xFF9C27B0); // Deep purple
-  static const Color tertiaryColor = Color(0xFF00BCD4); // Cyan accent
+  static const Color secondaryColor = Color(0xFF00E676); // Vibrant green
+  static const Color accentColor = Color(0xFF4CAF50); // Material green
+  static const Color tertiaryColor = Color(0xFF00C853); // Dark green accent
   static const Color backgroundColor = Color(0xFF0A0A0A); // Deeper black
   static const Color surfaceColor = Color(0xFF1A1A1A); // Darker surface
   static const Color cardColor = Color(0xFF2A2A2A); // Elevated card color
@@ -16,11 +16,11 @@ class AppTheme {
   static const Color successColor = Color(0xFF00E676);
   static const Color warningColor = Color(0xFFFFAB00);
   
-  // Gradient Colors
+  // Green Gradient Colors
   static const List<Color> primaryGradient = [
-    Color(0xFFE91E63),
-    Color(0xFF9C27B0),
-    Color(0xFF673AB7),
+    Color(0xFF00E676),
+    Color(0xFF4CAF50),
+    Color(0xFF2E7D32),
   ];
   
   static const List<Color> backgroundGradient = [
@@ -32,6 +32,17 @@ class AppTheme {
   static const List<Color> cardGradient = [
     Color(0xFF2A2A2A),
     Color(0xFF1F1F1F),
+  ];
+
+  // Green accent gradients
+  static const List<Color> greenAccentGradient = [
+    Color(0xFF00E676),
+    Color(0xFF00C853),
+  ];
+
+  static const List<Color> lightGreenGradient = [
+    Color(0xFF81C784),
+    Color(0xFF4CAF50),
   ];
 
   static ThemeData get darkTheme {
@@ -251,13 +262,32 @@ class AppTheme {
       width: 1,
     ),
   );
+
+  // Green-themed gradient decorations
+  static BoxDecoration get greenAccentGradientDecoration => BoxDecoration(
+    gradient: LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: greenAccentGradient,
+    ),
+    borderRadius: BorderRadius.circular(20),
+  );
+
+  static BoxDecoration get lightGreenGradientDecoration => BoxDecoration(
+    gradient: LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: lightGreenGradient,
+    ),
+    borderRadius: BorderRadius.circular(20),
+  );
   
-  // Glass Morphism Effect
+  // Glass Morphism Effect with green tint
   static BoxDecoration get glassMorphismDecoration => BoxDecoration(
     color: surfaceColor.withOpacity(0.1),
     borderRadius: BorderRadius.circular(24),
     border: Border.all(
-      color: Colors.white.withOpacity(0.1),
+      color: secondaryColor.withOpacity(0.1),
       width: 1,
     ),
     boxShadow: [
@@ -280,9 +310,41 @@ class AppTheme {
         blurRadius: 16,
       ),
       BoxShadow(
-        color: Colors.white.withOpacity(0.05),
+        color: secondaryColor.withOpacity(0.05),
         offset: const Offset(-8, -8),
         blurRadius: 16,
+      ),
+    ],
+  );
+
+  // Green-themed neumorphism
+  static BoxDecoration get greenNeumorphismDecoration => BoxDecoration(
+    color: surfaceColor,
+    borderRadius: BorderRadius.circular(24),
+    boxShadow: [
+      BoxShadow(
+        color: Colors.black.withOpacity(0.5),
+        offset: const Offset(8, 8),
+        blurRadius: 16,
+      ),
+      BoxShadow(
+        color: secondaryColor.withOpacity(0.1),
+        offset: const Offset(-8, -8),
+        blurRadius: 16,
+      ),
+    ],
+  );
+
+  // Green glow effect
+  static BoxDecoration get greenGlowDecoration => BoxDecoration(
+    color: surfaceColor,
+    borderRadius: BorderRadius.circular(24),
+    boxShadow: [
+      BoxShadow(
+        color: secondaryColor.withOpacity(0.3),
+        blurRadius: 20,
+        spreadRadius: 2,
+        offset: const Offset(0, 0),
       ),
     ],
   );
