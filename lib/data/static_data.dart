@@ -1,0 +1,392 @@
+import '../models/product_model.dart';
+import '../models/category_model.dart';
+import '../models/order_model.dart';
+import '../models/cart_item_model.dart';
+
+class StaticData {
+  static List<Category> categories = [
+    Category(
+      id: '1',
+      name: 'All',
+      icon: '🌟',
+      imageUrl: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400',
+    ),
+    Category(
+      id: '2',
+      name: 'Clothing',
+      icon: '👕',
+      imageUrl: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400',
+    ),
+    Category(
+      id: '3',
+      name: 'Accessories',
+      icon: '💍',
+      imageUrl: 'https://images.unsplash.com/photo-1611923134239-b9be5816c4ff?w=400',
+    ),
+    Category(
+      id: '4',
+      name: 'Home Decor',
+      icon: '🏠',
+      imageUrl: 'https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=400',
+    ),
+    Category(
+      id: '5',
+      name: 'Tech',
+      icon: '📱',
+      imageUrl: 'https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=400',
+    ),
+    Category(
+      id: '6',
+      name: 'Beauty',
+      icon: '💄',
+      imageUrl: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400',
+    ),
+  ];
+
+  static List<Product> products = [
+    Product(
+      id: '1',
+      name: 'Aesthetic Cloud Lamp',
+      description: 'Transform your room into a dreamy paradise with this stunning cloud lamp. Perfect for creating that cozy, aesthetic vibe that Gen Z loves. Features LED lights with multiple color options and a soft, fluffy design that looks amazing in photos.',
+      price: 49.99,
+      originalPrice: 79.99,
+      images: [
+        'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=600',
+        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600',
+        'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=600',
+      ],
+      category: 'Home Decor',
+      rating: 4.8,
+      reviewCount: 234,
+      inStock: true,
+      tags: ['trending', 'aesthetic', 'room-decor'],
+      reviews: [
+        Review(
+          id: '1',
+          userName: 'Sarah M.',
+          userAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100',
+          rating: 5.0,
+          comment: 'Absolutely love this lamp! It makes my room look so aesthetic. Perfect for my TikTok videos! 💕',
+          date: DateTime.now().subtract(const Duration(days: 5)),
+        ),
+        Review(
+          id: '2',
+          userName: 'Jake T.',
+          userAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100',
+          rating: 4.5,
+          comment: 'Great quality and super cute. Shipping was fast too!',
+          date: DateTime.now().subtract(const Duration(days: 12)),
+        ),
+      ],
+    ),
+    Product(
+      id: '2',
+      name: 'Oversized Vintage Hoodie',
+      description: 'The ultimate comfort piece for your wardrobe. This oversized vintage-style hoodie features a soft, washed fabric and relaxed fit. Perfect for those laid-back days or layering up for a streetwear look.',
+      price: 59.99,
+      originalPrice: 89.99,
+      images: [
+        'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600',
+        'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?w=600',
+        'https://images.unsplash.com/photo-1620799139507-2a76f79a2f4d?w=600',
+      ],
+      category: 'Clothing',
+      rating: 4.9,
+      reviewCount: 567,
+      inStock: true,
+      tags: ['bestseller', 'streetwear', 'comfort'],
+      reviews: [
+        Review(
+          id: '3',
+          userName: 'Emma L.',
+          userAvatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100',
+          rating: 5.0,
+          comment: 'SO SOFT! I literally live in this hoodie now. Already ordering in another color!',
+          date: DateTime.now().subtract(const Duration(days: 3)),
+        ),
+      ],
+    ),
+    Product(
+      id: '3',
+      name: 'Y2K Butterfly Necklace',
+      description: 'Channel your inner 2000s icon with this stunning butterfly pendant necklace. Features a delicate chain with a sparkly butterfly charm. Perfect for adding some Y2K vibes to any outfit.',
+      price: 24.99,
+      originalPrice: 34.99,
+      images: [
+        'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600',
+        'https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=600',
+        'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600',
+      ],
+      category: 'Accessories',
+      rating: 4.7,
+      reviewCount: 189,
+      inStock: true,
+      tags: ['y2k', 'jewelry', 'trending'],
+      reviews: [
+        Review(
+          id: '4',
+          userName: 'Mia K.',
+          userAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100',
+          rating: 4.5,
+          comment: 'Super cute and goes with everything! The quality is amazing for the price.',
+          date: DateTime.now().subtract(const Duration(days: 7)),
+        ),
+      ],
+    ),
+    Product(
+      id: '4',
+      name: 'LED Strip Lights RGB',
+      description: 'Upgrade your space with these color-changing LED strip lights. Comes with remote control, music sync feature, and app control. Create the perfect ambiance for gaming, studying, or chilling.',
+      price: 29.99,
+      originalPrice: 49.99,
+      images: [
+        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600',
+        'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600',
+        'https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=600',
+      ],
+      category: 'Tech',
+      rating: 4.6,
+      reviewCount: 892,
+      inStock: true,
+      tags: ['gaming', 'room-setup', 'rgb'],
+      reviews: [
+        Review(
+          id: '5',
+          userName: 'Alex R.',
+          userAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100',
+          rating: 5.0,
+          comment: 'Best LED strips I have ever bought! The app is super easy to use and the colors are vibrant.',
+          date: DateTime.now().subtract(const Duration(days: 2)),
+        ),
+      ],
+    ),
+    Product(
+      id: '5',
+      name: 'Minimalist Phone Case',
+      description: 'Sleek, slim, and stylish - this minimalist phone case protects your device while keeping it looking fresh. Made with premium materials and available in multiple aesthetic colors.',
+      price: 19.99,
+      originalPrice: 29.99,
+      images: [
+        'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=600',
+        'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=600',
+        'https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?w=600',
+      ],
+      category: 'Tech',
+      rating: 4.5,
+      reviewCount: 445,
+      inStock: true,
+      tags: ['minimalist', 'phone-accessories', 'aesthetic'],
+      reviews: [
+        Review(
+          id: '6',
+          userName: 'Lily P.',
+          userAvatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100',
+          rating: 4.0,
+          comment: 'Love the design! Fits perfectly and feels premium.',
+          date: DateTime.now().subtract(const Duration(days: 10)),
+        ),
+      ],
+    ),
+    Product(
+      id: '6',
+      name: 'Pastel Makeup Palette',
+      description: 'Express yourself with these dreamy pastel shades. This palette features 12 highly pigmented colors perfect for creating soft, ethereal looks or bold, colorful statements.',
+      price: 34.99,
+      originalPrice: 54.99,
+      images: [
+        'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600',
+        'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600',
+        'https://images.unsplash.com/photo-1583241800698-e8ab01830a07?w=600',
+      ],
+      category: 'Beauty',
+      rating: 4.8,
+      reviewCount: 321,
+      inStock: true,
+      tags: ['makeup', 'pastel', 'cruelty-free'],
+      reviews: [
+        Review(
+          id: '7',
+          userName: 'Zoe H.',
+          userAvatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100',
+          rating: 5.0,
+          comment: 'The pigment is INSANE! Been using this every day since I got it.',
+          date: DateTime.now().subtract(const Duration(days: 4)),
+        ),
+      ],
+    ),
+    Product(
+      id: '7',
+      name: 'Vintage Polaroid Camera',
+      description: 'Capture memories in the most aesthetic way possible. This instant camera produces beautiful vintage-style prints perfect for scrapbooking or decorating your space.',
+      price: 89.99,
+      originalPrice: 129.99,
+      images: [
+        'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600',
+        'https://images.unsplash.com/photo-1495745966610-2a67f2297e5e?w=600',
+        'https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?w=600',
+      ],
+      category: 'Tech',
+      rating: 4.7,
+      reviewCount: 156,
+      inStock: true,
+      tags: ['vintage', 'photography', 'retro'],
+      reviews: [
+        Review(
+          id: '8',
+          userName: 'Noah B.',
+          userAvatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100',
+          rating: 4.5,
+          comment: 'Such a fun camera! The prints come out with such a nice vintage vibe.',
+          date: DateTime.now().subtract(const Duration(days: 8)),
+        ),
+      ],
+    ),
+    Product(
+      id: '8',
+      name: 'Cozy Knit Cardigan',
+      description: 'The perfect cozy layer for any season. This chunky knit cardigan features an oversized fit and soft, high-quality yarn that gets softer with every wash.',
+      price: 69.99,
+      originalPrice: 99.99,
+      images: [
+        'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600',
+        'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600',
+        'https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=600',
+      ],
+      category: 'Clothing',
+      rating: 4.9,
+      reviewCount: 278,
+      inStock: true,
+      tags: ['cozy', 'knitwear', 'fall-vibes'],
+      reviews: [
+        Review(
+          id: '9',
+          userName: 'Olivia M.',
+          userAvatar: 'https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=100',
+          rating: 5.0,
+          comment: 'This cardigan is literally a cloud! So soft and cozy. 10/10 would recommend!',
+          date: DateTime.now().subtract(const Duration(days: 1)),
+        ),
+      ],
+    ),
+    Product(
+      id: '9',
+      name: 'Aesthetic Wall Art Set',
+      description: 'Transform your walls with this curated set of 6 aesthetic prints. Features a mix of abstract art, nature photography, and inspirational quotes in a cohesive color palette.',
+      price: 39.99,
+      originalPrice: 59.99,
+      images: [
+        'https://images.unsplash.com/photo-1513519245088-0e12902e35a6?w=600',
+        'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600',
+        'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=600',
+      ],
+      category: 'Home Decor',
+      rating: 4.6,
+      reviewCount: 198,
+      inStock: true,
+      tags: ['wall-art', 'aesthetic', 'dorm-decor'],
+      reviews: [
+        Review(
+          id: '10',
+          userName: 'Ava S.',
+          userAvatar: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=100',
+          rating: 4.5,
+          comment: 'These prints are so beautiful! They made my room look so much more put together.',
+          date: DateTime.now().subtract(const Duration(days: 6)),
+        ),
+      ],
+    ),
+    Product(
+      id: '10',
+      name: 'Chunky Platform Sneakers',
+      description: 'Make a statement with these bold platform sneakers. Features a chunky sole, breathable mesh upper, and eye-catching design that is perfect for streetwear looks.',
+      price: 79.99,
+      originalPrice: 119.99,
+      images: [
+        'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600',
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600',
+        'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600',
+      ],
+      category: 'Clothing',
+      rating: 4.7,
+      reviewCount: 412,
+      inStock: false,
+      tags: ['sneakers', 'streetwear', 'platform'],
+      reviews: [
+        Review(
+          id: '11',
+          userName: 'Mason T.',
+          userAvatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100',
+          rating: 5.0,
+          comment: 'These sneakers go hard! Super comfortable and I get compliments every time I wear them.',
+          date: DateTime.now().subtract(const Duration(days: 15)),
+        ),
+      ],
+    ),
+  ];
+
+  static List<Product> get trendingProducts {
+    return products.where((p) => p.tags.contains('trending') || p.rating >= 4.7).take(5).toList();
+  }
+
+  static List<Order> sampleOrders = [
+    Order(
+      id: 'ORD-001',
+      items: [
+        CartItem(product: products[0], quantity: 1),
+        CartItem(product: products[2], quantity: 2),
+      ],
+      totalAmount: 99.97,
+      shippingAddress: '123 Gen Z Street, Aesthetic City, AC 12345',
+      paymentMethod: 'Credit Card ending in 4242',
+      status: OrderStatus.delivered,
+      orderDate: DateTime.now().subtract(const Duration(days: 14)),
+      deliveryDate: DateTime.now().subtract(const Duration(days: 7)),
+    ),
+    Order(
+      id: 'ORD-002',
+      items: [
+        CartItem(product: products[3], quantity: 1),
+      ],
+      totalAmount: 29.99,
+      shippingAddress: '456 Vibe Avenue, Cool Town, CT 67890',
+      paymentMethod: 'PayPal',
+      status: OrderStatus.shipped,
+      orderDate: DateTime.now().subtract(const Duration(days: 3)),
+    ),
+  ];
+
+  static List<Map<String, dynamic>> notifications = [
+    {
+      'id': '1',
+      'title': 'Flash Sale! 🔥',
+      'message': '50% off all accessories for the next 24 hours!',
+      'time': DateTime.now().subtract(const Duration(hours: 2)),
+      'read': false,
+      'type': 'promo',
+    },
+    {
+      'id': '2',
+      'title': 'Order Shipped 📦',
+      'message': 'Your order ORD-002 has been shipped and is on its way!',
+      'time': DateTime.now().subtract(const Duration(hours: 5)),
+      'read': false,
+      'type': 'order',
+    },
+    {
+      'id': '3',
+      'title': 'New Arrivals ✨',
+      'message': 'Check out our latest aesthetic collection!',
+      'time': DateTime.now().subtract(const Duration(days: 1)),
+      'read': true,
+      'type': 'promo',
+    },
+    {
+      'id': '4',
+      'title': 'Order Delivered 🎉',
+      'message': 'Your order ORD-001 has been delivered. Enjoy!',
+      'time': DateTime.now().subtract(const Duration(days: 7)),
+      'read': true,
+      'type': 'order',
+    },
+  ];
+}
