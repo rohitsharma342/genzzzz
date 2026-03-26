@@ -2,25 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  // Enhanced Dark Color Palette with Yellow Theme
+  // Enhanced Dark Color Palette with Red Theme
   static const Color primaryColor = Color(0xFF000000);
-  static const Color secondaryColor = Color(0xFFFFD600); // Vibrant yellow
-  static const Color accentColor = Color(0xFFFFC107); // Material yellow
-  static const Color tertiaryColor = Color(0xFFFFAB00); // Dark yellow accent
+  static const Color secondaryColor = Color(0xFFFF1744); // Vibrant red
+  static const Color accentColor = Color(0xFFD32F2F); // Material red
+  static const Color tertiaryColor = Color(0xFFB71C1C); // Dark red accent
   static const Color backgroundColor = Color(0xFF0A0A0A); // Deeper black
   static const Color surfaceColor = Color(0xFF1A1A1A); // Darker surface
   static const Color cardColor = Color(0xFF2A2A2A); // Elevated card color
   static const Color textPrimary = Color(0xFFFFFFFF);
   static const Color textSecondary = Color(0xFFB0B0B0);
   static const Color errorColor = Color(0xFFFF4444);
-  static const Color successColor = Color(0xFFFFD600);
-  static const Color warningColor = Color(0xFFFFAB00);
+  static const Color successColor = Color(0xFFFF1744);
+  static const Color warningColor = Color(0xFFFF5722);
   
-  // Yellow Gradient Colors
+  // Red Gradient Colors
   static const List<Color> primaryGradient = [
-    Color(0xFFFFD600),
-    Color(0xFFFFC107),
-    Color(0xFFFF8F00),
+    Color(0xFFFF1744),
+    Color(0xFFD32F2F),
+    Color(0xFFB71C1C),
   ];
   
   static const List<Color> backgroundGradient = [
@@ -34,7 +34,29 @@ class AppTheme {
     Color(0xFF1F1F1F),
   ];
 
-  // Yellow accent gradients
+  // Red accent gradients
+  static const List<Color> redAccentGradient = [
+    Color(0xFFFF1744),
+    Color(0xFFD32F2F),
+  ];
+
+  static const List<Color> lightRedGradient = [
+    Color(0xFFEF5350),
+    Color(0xFFD32F2F),
+  ];
+
+  // Dark red gradients
+  static const List<Color> darkRedGradient = [
+    Color(0xFFB71C1C),
+    Color(0xFF8E0000),
+  ];
+
+  static const List<Color> crimsonGradient = [
+    Color(0xFFDC143C),
+    Color(0xFFB71C1C),
+  ];
+
+  // Legacy yellow gradients (preserved for backward compatibility)
   static const List<Color> yellowAccentGradient = [
     Color(0xFFFFD600),
     Color(0xFFFFAB00),
@@ -274,7 +296,44 @@ class AppTheme {
     ),
   );
 
-  // Yellow-themed gradient decorations
+  // Red-themed gradient decorations
+  static BoxDecoration get redAccentGradientDecoration => BoxDecoration(
+    gradient: LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: redAccentGradient,
+    ),
+    borderRadius: BorderRadius.circular(20),
+  );
+
+  static BoxDecoration get lightRedGradientDecoration => BoxDecoration(
+    gradient: LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: lightRedGradient,
+    ),
+    borderRadius: BorderRadius.circular(20),
+  );
+
+  static BoxDecoration get darkRedGradientDecoration => BoxDecoration(
+    gradient: LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: darkRedGradient,
+    ),
+    borderRadius: BorderRadius.circular(20),
+  );
+
+  static BoxDecoration get crimsonGradientDecoration => BoxDecoration(
+    gradient: LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: crimsonGradient,
+    ),
+    borderRadius: BorderRadius.circular(20),
+  );
+
+  // Legacy yellow-themed gradient decorations (preserved)
   static BoxDecoration get yellowAccentGradientDecoration => BoxDecoration(
     gradient: LinearGradient(
       begin: Alignment.topLeft,
@@ -312,7 +371,7 @@ class AppTheme {
     borderRadius: BorderRadius.circular(20),
   );
   
-  // Glass Morphism Effect with yellow tint
+  // Glass Morphism Effect with red tint
   static BoxDecoration get glassMorphismDecoration => BoxDecoration(
     color: surfaceColor.withOpacity(0.1),
     borderRadius: BorderRadius.circular(24),
@@ -347,8 +406,8 @@ class AppTheme {
     ],
   );
 
-  // Yellow-themed neumorphism
-  static BoxDecoration get yellowNeumorphismDecoration => BoxDecoration(
+  // Red-themed neumorphism
+  static BoxDecoration get redNeumorphismDecoration => BoxDecoration(
     color: surfaceColor,
     borderRadius: BorderRadius.circular(24),
     boxShadow: [
@@ -365,13 +424,73 @@ class AppTheme {
     ],
   );
 
-  // Yellow glow effect
-  static BoxDecoration get yellowGlowDecoration => BoxDecoration(
+  // Red glow effect
+  static BoxDecoration get redGlowDecoration => BoxDecoration(
     color: surfaceColor,
     borderRadius: BorderRadius.circular(24),
     boxShadow: [
       BoxShadow(
         color: secondaryColor.withOpacity(0.3),
+        blurRadius: 20,
+        spreadRadius: 2,
+        offset: const Offset(0, 0),
+      ),
+    ],
+  );
+
+  // Dark red glow effect
+  static BoxDecoration get darkRedGlowDecoration => BoxDecoration(
+    color: surfaceColor,
+    borderRadius: BorderRadius.circular(24),
+    boxShadow: [
+      BoxShadow(
+        color: tertiaryColor.withOpacity(0.4),
+        blurRadius: 25,
+        spreadRadius: 3,
+        offset: const Offset(0, 0),
+      ),
+    ],
+  );
+
+  // Crimson glow effect
+  static BoxDecoration get crimsonGlowDecoration => BoxDecoration(
+    color: surfaceColor,
+    borderRadius: BorderRadius.circular(24),
+    boxShadow: [
+      BoxShadow(
+        color: Color(0xFFDC143C).withOpacity(0.35),
+        blurRadius: 22,
+        spreadRadius: 2,
+        offset: const Offset(0, 0),
+      ),
+    ],
+  );
+
+  // Legacy yellow-themed neumorphism (preserved)
+  static BoxDecoration get yellowNeumorphismDecoration => BoxDecoration(
+    color: surfaceColor,
+    borderRadius: BorderRadius.circular(24),
+    boxShadow: [
+      BoxShadow(
+        color: Colors.black.withOpacity(0.5),
+        offset: const Offset(8, 8),
+        blurRadius: 16,
+      ),
+      BoxShadow(
+        color: Color(0xFFFFD600).withOpacity(0.1),
+        offset: const Offset(-8, -8),
+        blurRadius: 16,
+      ),
+    ],
+  );
+
+  // Legacy yellow glow effect (preserved)
+  static BoxDecoration get yellowGlowDecoration => BoxDecoration(
+    color: surfaceColor,
+    borderRadius: BorderRadius.circular(24),
+    boxShadow: [
+      BoxShadow(
+        color: Color(0xFFFFD600).withOpacity(0.3),
         blurRadius: 20,
         spreadRadius: 2,
         offset: const Offset(0, 0),
