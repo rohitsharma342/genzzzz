@@ -2,25 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  // Enhanced Dark Color Palette with Green Theme
+  // Enhanced Dark Color Palette with Yellow Theme
   static const Color primaryColor = Color(0xFF000000);
-  static const Color secondaryColor = Color(0xFF00E676); // Vibrant green
-  static const Color accentColor = Color(0xFF4CAF50); // Material green
-  static const Color tertiaryColor = Color(0xFF00C853); // Dark green accent
+  static const Color secondaryColor = Color(0xFFFFD600); // Vibrant yellow
+  static const Color accentColor = Color(0xFFFFC107); // Material yellow
+  static const Color tertiaryColor = Color(0xFFFFAB00); // Dark yellow accent
   static const Color backgroundColor = Color(0xFF0A0A0A); // Deeper black
   static const Color surfaceColor = Color(0xFF1A1A1A); // Darker surface
   static const Color cardColor = Color(0xFF2A2A2A); // Elevated card color
   static const Color textPrimary = Color(0xFFFFFFFF);
   static const Color textSecondary = Color(0xFFB0B0B0);
   static const Color errorColor = Color(0xFFFF4444);
-  static const Color successColor = Color(0xFF00E676);
+  static const Color successColor = Color(0xFFFFD600);
   static const Color warningColor = Color(0xFFFFAB00);
   
-  // Green Gradient Colors
+  // Yellow Gradient Colors
   static const List<Color> primaryGradient = [
-    Color(0xFF00E676),
-    Color(0xFF4CAF50),
-    Color(0xFF2E7D32),
+    Color(0xFFFFD600),
+    Color(0xFFFFC107),
+    Color(0xFFFF8F00),
   ];
   
   static const List<Color> backgroundGradient = [
@@ -34,7 +34,18 @@ class AppTheme {
     Color(0xFF1F1F1F),
   ];
 
-  // Green accent gradients
+  // Yellow accent gradients
+  static const List<Color> yellowAccentGradient = [
+    Color(0xFFFFD600),
+    Color(0xFFFFAB00),
+  ];
+
+  static const List<Color> lightYellowGradient = [
+    Color(0xFFFFF176),
+    Color(0xFFFFC107),
+  ];
+
+  // Legacy green gradients (preserved for backward compatibility)
   static const List<Color> greenAccentGradient = [
     Color(0xFF00E676),
     Color(0xFF00C853),
@@ -263,7 +274,26 @@ class AppTheme {
     ),
   );
 
-  // Green-themed gradient decorations
+  // Yellow-themed gradient decorations
+  static BoxDecoration get yellowAccentGradientDecoration => BoxDecoration(
+    gradient: LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: yellowAccentGradient,
+    ),
+    borderRadius: BorderRadius.circular(20),
+  );
+
+  static BoxDecoration get lightYellowGradientDecoration => BoxDecoration(
+    gradient: LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: lightYellowGradient,
+    ),
+    borderRadius: BorderRadius.circular(20),
+  );
+
+  // Legacy green-themed gradient decorations (preserved)
   static BoxDecoration get greenAccentGradientDecoration => BoxDecoration(
     gradient: LinearGradient(
       begin: Alignment.topLeft,
@@ -282,7 +312,7 @@ class AppTheme {
     borderRadius: BorderRadius.circular(20),
   );
   
-  // Glass Morphism Effect with green tint
+  // Glass Morphism Effect with yellow tint
   static BoxDecoration get glassMorphismDecoration => BoxDecoration(
     color: surfaceColor.withOpacity(0.1),
     borderRadius: BorderRadius.circular(24),
@@ -317,8 +347,8 @@ class AppTheme {
     ],
   );
 
-  // Green-themed neumorphism
-  static BoxDecoration get greenNeumorphismDecoration => BoxDecoration(
+  // Yellow-themed neumorphism
+  static BoxDecoration get yellowNeumorphismDecoration => BoxDecoration(
     color: surfaceColor,
     borderRadius: BorderRadius.circular(24),
     boxShadow: [
@@ -335,13 +365,45 @@ class AppTheme {
     ],
   );
 
-  // Green glow effect
-  static BoxDecoration get greenGlowDecoration => BoxDecoration(
+  // Yellow glow effect
+  static BoxDecoration get yellowGlowDecoration => BoxDecoration(
     color: surfaceColor,
     borderRadius: BorderRadius.circular(24),
     boxShadow: [
       BoxShadow(
         color: secondaryColor.withOpacity(0.3),
+        blurRadius: 20,
+        spreadRadius: 2,
+        offset: const Offset(0, 0),
+      ),
+    ],
+  );
+
+  // Legacy green-themed neumorphism (preserved)
+  static BoxDecoration get greenNeumorphismDecoration => BoxDecoration(
+    color: surfaceColor,
+    borderRadius: BorderRadius.circular(24),
+    boxShadow: [
+      BoxShadow(
+        color: Colors.black.withOpacity(0.5),
+        offset: const Offset(8, 8),
+        blurRadius: 16,
+      ),
+      BoxShadow(
+        color: Color(0xFF00E676).withOpacity(0.1),
+        offset: const Offset(-8, -8),
+        blurRadius: 16,
+      ),
+    ],
+  );
+
+  // Legacy green glow effect (preserved)
+  static BoxDecoration get greenGlowDecoration => BoxDecoration(
+    color: surfaceColor,
+    borderRadius: BorderRadius.circular(24),
+    boxShadow: [
+      BoxShadow(
+        color: Color(0xFF00E676).withOpacity(0.3),
         blurRadius: 20,
         spreadRadius: 2,
         offset: const Offset(0, 0),
